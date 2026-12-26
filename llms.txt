@@ -1,0 +1,23 @@
+# Quantum purification memory
+
+> A deterministic stream attains the collective leading infidelity for one principal eigenstate with exactly one persistent register of output dimension. A smaller register incurs a strict penalty even at just the final cut.
+
+## Scientific routes
+
+- [Overview](README.md) gives a three-level example, an operational protocol and reproduction commands.
+- [Statement](science/model.md) fixes full rank, a known fixed spectrum with a unique largest eigenvalue, unknown orientation and independent native copies. The limit holds at fixed dimension. The loss uses squared fidelity.
+- [Proof map](science/README.md) identifies the two different upper bounds.
+- [Circuit](science/stream.md) charges pilot samples, classical data, transient access and persistent storage separately.
+- [Projection](science/projection.md) proves a weaker strict penalty using a commutator.
+- [Sharp lower bound](science/converse.md) tracks the branch range and the two ordered moments even with the final specimen.
+- [Joint encoder](science/hybrid.md) attains the one-cut bound by using access to all prefix copies together.
+- [Attribution](references/RELATED_WORK.md) distinguishes the known endpoints and this memory constraint. [Bibliography](references/references.bib)
+
+## Study and reproduction
+
+- [Worked tutorial](learning/TUTORIAL.md) starts with a qubit, then compares two gaps in a qutrit.
+- [Milestones](learning/MILESTONES.md) connect the concepts and derivations.
+- [Textbook bridge](learning/WATROUS_BRIDGE.md) translates the channel and fidelity conventions.
+- [Finite checks](verification/README.md) distinguish enumeration over pilot outcomes from checks with a prescribed pilot.
+
+Do not infer an exact tradeoff for every smaller streaming memory from the joint encoder. The access models differ. A pilot always consumes copies. A fresh last system does not count as persistent storage.
