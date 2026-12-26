@@ -1,0 +1,23 @@
+# Purification, estimation and memory
+
+The two benchmarks are known. What happens between them when only a small quantum register survives? The [bibliography](references.bib) lists the sources and versions used here.
+
+## The two endpoints
+
+**Collective purification.** [Li, Fu, Isogawa, Silva and Chuang, Theorem 1](https://arxiv.org/html/2409.18167v5) give the leading coefficient for one physical output. Each lower eigenvalue contributes its value divided by the squared gap to the top. [Scharnhorst, Spilecki and Wright](https://arxiv.org/abs/2605.27262) give nonasymptotic bounds for multiple outputs. [Grinko and Ozols, Corollary 2](https://hexagonmath.org/pdf/2611.01380v1) identify an optimal unrestricted channel for every sample size when the largest eigenvalue is simple.
+
+**Estimate and prepare.** [Li, Theil, Harrow and Chuang, Eq. (3) and Theorem S4.7](https://arxiv.org/pdf/2605.21457) give the leading cost of eigenstate tomography for nondegenerate spectra. For the top eigenstate, converting all information into a classical estimate adds one inverse gap per lower level. A decoder with a fresh final specimen can still output that specimen, so even a purely classical message does not force the full input-output channel to break entanglement.
+
+Here the encoder may process all but the final copy jointly before a **single memory constraint**. With M quantum levels and unlimited classical communication, the added coefficient is the sum of the inverse gaps for indices above M, in decreasing eigenvalue order. One level carries the reference vector. The remaining levels preserve coherence in the directions with the smallest gaps. Averaging over orientations bounds the gain even when the chosen directions depend on the classical record. This gives a lower bound at every memory size for a stream. The matching stream construction uses d levels. For smaller memories, the matching upper bound allows joint processing of the prefix.
+
+## How the stream uses its copies
+
+- [Childs and coauthors](https://arxiv.org/abs/2309.16387) recursively combine depolarized copies by SWAP tests. [Grier and coauthors](https://arxiv.org/abs/2503.22644) analyze the recursion for general spectra with a unique largest eigenvalue. [Li, Theil, Harrow and Chuang, Section II D](https://arxiv.org/pdf/2605.21570) describe a streaming Clebsch–Gordan implementation with a polylogarithmic space bound at fixed dimension and inverse-polynomial precision.
+- [Lloyd, Mohseni and Rebentrost](https://arxiv.org/abs/1307.0401) use weak swaps for density matrix exponentiation. [Dalzell and coauthors, Proposition 10](https://arxiv.org/pdf/2505.20265#page=31) use controlled exponentiation for purification with two qudits and three qubits. With promises on the two largest eigenvalues, their expected sample count scales inversely with target error. Here a pilot sets the basis for gap-dependent exchange rotations. Every run uses the fixed copy budget, and the leading error matches collective processing.
+- [Quantum Weak-Swap Purification](https://github.com/GoGoKo699/Quantum-Weak-Swap-Purification/blob/168aea5db6b964568afa762ffc7290dc34d405fe/science/signal-threshold.md) also retains one qudit. Its threshold concerns expected cost for a depolarized input and a filter that restarts on rejection. The present stream has no rejection step.
+
+## What information must survive?
+
+[Kahn and Guță](https://arxiv.org/abs/0804.3876) identify local changes of eigenbasis with displacements of thermal oscillator modes near a state with distinct eigenvalues. [Yang, Chiribella and Hayashi](https://arxiv.org/abs/1802.07587) study attainable estimation precision under local asymptotic covariance. [Bowles, Guță and Adesso](https://arxiv.org/abs/1102.2341) use the Gaussian description for qubit purification at a prescribed output rate and global trace-norm loss. Here the collective quadratures concern only rotations of the top eigenvector. The error analysis allows equal lower eigenvalues.
+
+The resource depends on the output. [Yang and coauthors](https://arxiv.org/abs/1701.03372) compress a family of entire product states for faithful reconstruction. [Matsui and coauthors](https://arxiv.org/abs/2510.08313) bound the workspace to implement a specified instrument. [Namiki and Tokunaga](https://arxiv.org/abs/1202.0346) certify memory dimension via Schmidt number. [Schur Sampling Memory](https://github.com/GoGoKo699/Schur-Sampling-Memory/blob/361c1c1ffe32421538b000da76c01364b7491850/science/converse.md) uses a rank constraint for each classical outcome to bound label recovery on general inputs. The rank constraint also holds here, but the test concerns the accuracy of one quantum output on independent copies.
