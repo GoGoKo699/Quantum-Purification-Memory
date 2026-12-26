@@ -4,6 +4,12 @@
 
 The target is the leading eigenvector of an unknown state. The receiver gets a fixed number of independent copies and must return one physical system on every run. The dimension and full-rank spectrum are fixed and known. The largest eigenvalue is simple. Accuracy means worst-case mean infidelity over choices of eigenbasis.
 
+## How much storage noise can one qubit tolerate?
+
+For qubits with spectrum $`(3/4,1/4)`$, suppose each gap independently replaces the memory by $`I/2`$ with probability $`\lambda`$, without a flag. With $`N`$ copies, the optimal loss remains $`(1+o(1))/N`$ **exactly when** $`N\lambda\to0`$. A known upper bound on the rate suffices if it also meets this condition. At $`\lambda=1/N`$ the leading coefficient is at least 2.20618.
+
+The [noisy stream](science/noisy-stream.md) amplifies a small rotation and damps the memory once at the end. At $`\lambda=N^{-3/2}`$ it reaches coefficient one. [Quantum Weak-Swap Purification](https://github.com/GoGoKo699/Quantum-Weak-Swap-Purification) explains why its one-qubit restart filter instead faces an error floor of order $`N^{-3/4}`$ under the same gap noise. The [threshold proof](science/noisy-memory.md) covers arbitrary adaptive receivers. The [calibration bound](science/calibration.md) explains why access to a noise scale matters.
+
 ## A three-level example
 
 Take populations 0.6, 0.3 and 0.1. Imagine processing all but the last specimen together, then having to pass a memory and a classical message to a decoder holding that final specimen. The table gives the exact limiting value of the number of copies times the infidelity.
@@ -36,7 +42,7 @@ The minimum persistent quantum dimension is exactly $`d`$, separate from the cur
 C+\sum_{j=M+1}^d\frac{1}{g_j}.
 ```
 
-These are fixed-spectrum limits. They do not specify the best finite-sample error or a noise tolerance for the memory.
+These dimension bounds assume noiseless memory and a fixed spectrum. The separate [storage theorem](science/noisy-memory.md) treats the two-level example above.
 
 ## Reading routes
 
@@ -53,9 +59,11 @@ With Python 3, NumPy and SciPy, run
 python3 verification/check_stream.py
 python3 verification/check_projection.py
 python3 verification/check_directions.py
+python3 verification/check_noisy_stream.py
+python3 verification/check_gap_bound.py
 ```
 
-The [verification guide](verification/README.md) separates an exact enumeration of qubit measurement outcomes from conditional simulations and algebra checks. In the 81-copy example, the mean infidelity after the pilot is 0.1248. Correcting that state with the remaining copies brings it to 0.0209.
+The [verification guide](verification/README.md) separates an exact enumeration of qubit measurement outcomes from conditional simulations and algebra checks. In the noiseless 81-copy example with spectrum (0.8, 0.2), the mean infidelity after the pilot is 0.1248. Correcting that state with the remaining copies brings it to 0.0209.
 
 ## Purpose and contact
 

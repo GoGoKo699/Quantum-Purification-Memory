@@ -29,3 +29,9 @@ The additional step here is to differentiate the resulting identity. For a smoot
 ## What the project adds
 
 Channel representations, pure-state fidelity and invariant integration supply the language. The pilot, gap-dependent exchange, range-weighted lower bound and matching joint encoder are developed in the [scientific account](../science/README.md). The [literature guide](../references/RELATED_WORK.md) identifies the earlier accuracy benchmarks. For calculations with those quantities, continue to the [tutorial](TUTORIAL.md).
+
+## Why two orders matter
+
+Return to Sections 2.2.1–2.2.3. A memory replacement is a channel, and its mixing probability is independent of the input. Keeping a flag would give the receiver another output. The [noise proof](../science/noisy-memory.md#the-cost-of-one-gap) applies the channel after tracing out any such flag. For a classical outcome, the two derivative orders have equal costs. For an off-diagonal matrix unit, the row and column populations differ. Try evaluating the two costs on the north-pole input, then averaging them with the gap weight. This extra step uses the two-dimensional memory.
+
+In the [construction](../science/noisy-stream.md), apply the same Kraus formalism to a different channel. The two damping operators give survival probability $`L^{-2}`$ but multiply a coherence by $`L^{-1}`$. That distinction is what allows a larger exchange angle.
