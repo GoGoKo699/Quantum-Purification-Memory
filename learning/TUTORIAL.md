@@ -48,3 +48,11 @@ This allocation needs a way to learn one direction without erasing the other. Th
 A receiver that stores those pointers between arrivals must count them. The joint encoder is allowed to keep the entire prefix until the final handoff. Its optimal coefficient provides a lower bound for the stricter stream. Only at full memory has the [sequential construction](../science/stream.md) matched that bound here.
 
 Try the [finite checks](../verification/README.md). The 81-copy example includes the chance of a poor pilot. The tilted three-level example fixes the pilot error by hand. They answer different questions.
+
+## A noisy memory calculation
+
+Change the spectrum to (3/4, 1/4). The gap is 1/2 and the collective error coefficient is $`(1/4)/(1/2)^2=1`$. Suppose the pilot axis happens to be exact. Each small exchange through angle $`2L/M`$ then injects about $`L^2/M^2`$ excited population into an initially aligned memory. Over $`M`$ arrivals this costs about $`L^2/M`$ when that quantity is small. Final damping with survival $`1/L^2`$ brings the contribution back to $`1/M`$.
+
+Now tilt the axis. The amplitude transferred is linear in the angle, and damping multiplies that amplitude by $`1/L`$. The first-order correction therefore survives. The [higher-order bias](../science/noisy-stream.md#perfect-storage-on-the-correction-gaps) is the reason to spend copies on the pilot.
+
+**Try the converse.** A fresh copy has ordered scores 1 and 1/3. Put $`t=3/4`$ in the [gap weight](../science/noisy-memory.md#a-finite-bound-without-flags). The first score receives weight $`7/32`$, so this copy contributes at most $`23/48`$ when its remaining storage multiplier is 3/4. The final copy contributes one. A penalty after the output would change this last term.

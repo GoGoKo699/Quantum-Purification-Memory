@@ -1,11 +1,13 @@
 # Finite checks
 
-Run all three scripts from the repository root with Python 3, NumPy and SciPy. Each script prints its results and raises an assertion if a comparison fails.
+Run all five scripts from the repository root with Python 3, NumPy and SciPy. Each script prints its results and raises an assertion if a comparison fails.
 
 ```bash
 python3 verification/check_stream.py
 python3 verification/check_projection.py
 python3 verification/check_directions.py
+python3 verification/check_noisy_stream.py
+python3 verification/check_gap_bound.py
 ```
 
 ## One complete experiment
@@ -34,3 +36,17 @@ The final diagonal trace comparison uses the product-state mean separately. Thes
 ## Check of the ordered moments
 
 The [sharp bound](../science/converse.md) uses an entrywise conjugate weight in the reverse norm. The third script checks that square on a complex line and obtains slack 4/9. It also builds the three-level example from the measured and coherent prices separately, using exact fractions. This validates the example and the convention for one complex weight. The two integration identities have analytical proofs.
+
+## Noisy memory with immediate release
+
+For the [amplified stream](../science/noisy-stream.md), the new experiment uses the same axis (2, −3, 6)/7 and 81 copies, now with spectrum (3/4, 1/4). The first 52 copies give 6,156 possible pilot count triples. Summing the binomial weights gives these mean losses.
+
+| Output | Infidelity |
+| --- | ---: |
+| Pilot alone | 0.101857475489 |
+| Amplification and damping, no replacements | 0.103584803039 |
+| Amplification and damping, replacement probability $`81^{-3/2}`$ | 0.103872632002 |
+
+The asymptotic schedule can lose to the pilot at a small budget. This example uses one axis. A second test checks the affine recursion against explicit two-qubit unitaries, partial traces, replacement patterns and damping operators in 72 cases.
+
+The [gap test](check_gap_bound.py) verifies the polynomial identity on a rational grid larger than the degree in each variable. It also checks 300 complex matrix transitions, including crossings of the cutoff, and a case of equality. For replacement probability $`1/N`$, the finite lower bound on scaled risk is 2.20597635 at 100,000 copies. Its limit is 2.20618433, compared with 1.50488877 from conditioning on the last replacement. These are bounds on the optimum. The [calibration tradeoff](../science/calibration.md) is analytical.

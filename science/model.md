@@ -77,4 +77,4 @@ A classical record alone at the cut pays the price $`a/g_j^2`$ in every directio
 
 The [weak exchanges](stream.md) attain the collective coefficient. A [projection argument](projection.md) already forces strict loss with less memory. The [sharp converse](converse.md) resolves the cost of each missing direction. The [joint encoder](hybrid.md) matches that price using extra workspace before the final cut.
 
-The exact coefficient under repeated smaller cuts remains open in general. Neither theorem addresses a vanishing top gap, rank-deficient inputs, growth of the dimension with sample count, storage noise or exact finite-sample optimality.
+The exact coefficient under repeated smaller cuts remains open in general. The [unflagged storage theorem](noisy-memory.md) treats a separate noisy qubit stream. Neither noiseless theorem addresses a vanishing top gap, rank-deficient inputs, growth of the dimension with sample count, storage noise or exact finite-sample optimality.
