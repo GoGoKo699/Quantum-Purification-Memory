@@ -1,6 +1,6 @@
 # Finite checks
 
-Run all five scripts from the repository root with Python 3, NumPy and SciPy. Each script prints its results and raises an assertion if a comparison fails.
+Run all six scripts from the repository root with Python 3, NumPy and SciPy. Each script prints its results and raises an assertion if a comparison fails.
 
 ```bash
 python3 verification/check_stream.py
@@ -8,6 +8,7 @@ python3 verification/check_projection.py
 python3 verification/check_directions.py
 python3 verification/check_noisy_stream.py
 python3 verification/check_gap_bound.py
+python3 verification/check_parity.py
 ```
 
 ## One complete experiment
@@ -53,4 +54,4 @@ The [gap test](check_gap_bound.py) verifies the polynomial identity on a rationa
 
 ## A decision from two rotations
 
-Run `python3 verification/check_parity.py` with NumPy. For each of the two thermal tests at 6,400 copies, the script starts from the original states and rotates them into the same frame. It evolves two separate density matrices by four-dimensional gates and a partial trace. At every step it compares their measured coordinates with the [disk trajectory](../science/parity.md), then checks the contraction estimate with an offset of 80 settings. The exact schedule gives biases about 0.945198 and 0.245900. The shifted one gives about 0.943051 and 0.244419. These are circuit checks at one size. The proof controls the limit.
+Run `python3 verification/check_parity.py` with NumPy. For each of the two times in the tilt test at 6,400 copies, the script starts from the original states and rotates them into the same frame. It evolves two separate density matrices by four-dimensional gates and a partial trace. At every step it compares their measured coordinates with the [disk trajectory](../science/parity.md), then checks the contraction estimate with an offset of 80 settings. The exact schedule gives biases about 0.945198 and 0.245900. The shifted one gives about 0.943051 and 0.244419. These are circuit checks at one size. The proof controls the limit.
