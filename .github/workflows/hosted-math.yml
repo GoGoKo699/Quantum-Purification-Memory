@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '88af17404b96f02c1b0d79f72ff7ad92645c6fae'
+      CAPTURE_REVISION: '845b69ffbcbc2c76f3c113bf2d830c955e16fbf1'
       PROOF_PAGE: 'science/parity.md'
     steps:
       - name: Check out validation helper source
