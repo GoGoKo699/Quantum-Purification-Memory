@@ -1,6 +1,6 @@
 # Finite checks
 
-Run all five scripts from the repository root with Python 3, NumPy and SciPy. Each script prints its results and raises an assertion if a comparison fails.
+Run all six scripts from the repository root with Python 3, NumPy and SciPy. Each script prints its results and raises an assertion if a comparison fails.
 
 ```bash
 python3 verification/check_stream.py
@@ -8,6 +8,7 @@ python3 verification/check_projection.py
 python3 verification/check_directions.py
 python3 verification/check_noisy_stream.py
 python3 verification/check_gap_bound.py
+python3 verification/check_parity.py
 ```
 
 ## One complete experiment
@@ -50,3 +51,7 @@ For the [amplified stream](../science/noisy-stream.md), the new experiment uses 
 The asymptotic schedule can lose to the pilot at a small budget. This example uses one axis. A second test checks the affine recursion against explicit two-qubit unitaries, partial traces, replacement patterns and damping operators in 72 cases.
 
 The [gap test](check_gap_bound.py) verifies the polynomial identity on a rational grid larger than the degree in each variable. It also checks 300 complex matrix transitions, including crossings of the cutoff, and a case of equality. For replacement probability $`1/N`$, the finite lower bound on scaled risk is 2.20597635 at 100,000 copies. Its limit is 2.20618433, compared with 1.50488877 from conditioning on the last replacement. These are bounds on the optimum. The [calibration tradeoff](../science/calibration.md) is analytical.
+
+## A decision from two rotations
+
+Run `python3 verification/check_parity.py` with NumPy. For each of the two times in the tilt test at 6,400 copies, the script starts from the original states and rotates them into the same frame. It evolves two separate density matrices by four-dimensional gates and a partial trace. At every step it compares their measured coordinates with the [disk trajectory](../science/parity.md), then checks the contraction estimate with an offset of 80 settings. The exact schedule gives biases about 0.945198 and 0.245900. The shifted one gives about 0.943051 and 0.244419. These are circuit checks at one size. The proof controls the limit.

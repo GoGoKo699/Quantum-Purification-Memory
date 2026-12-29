@@ -35,3 +35,9 @@ Channel representations, pure-state fidelity and invariant integration supply th
 Return to Sections 2.2.1–2.2.3. A memory replacement is a channel, and its mixing probability is independent of the input. Keeping a flag would give the receiver another output. The [noise proof](../science/noisy-memory.md#the-cost-of-one-gap) applies the channel after tracing out any such flag. For a classical outcome, the two derivative orders have equal costs. For an off-diagonal matrix unit, the row and column populations differ. Try evaluating the two costs on the north-pole input, then averaging them with the gap weight. This extra step uses the two-dimensional memory.
 
 In the [construction](../science/noisy-stream.md), apply the same Kraus formalism to a different channel. The two damping operators give survival probability $`L^{-2}`$ but multiply a coherence by $`L^{-1}`$. That distinction is what allows a larger exchange angle.
+
+## Keeping a decision in a qubit
+
+Read Section 3.1.1, Theorem 3.4, alongside the channel construction in Section 2.2. Let the two output qubits have transverse components 0.7 and −0.5. Reporting the sign of an $`X`$ measurement gives conditional successes 0.85 and 0.75. The bias is 0.6, half the difference of the components. This holds even if their longitudinal components disagree.
+
+Now check the [two-plane update](../science/parity.md#the-measured-coordinates). The longitudinal input appears only as an additive term. Average the two longitudinal equations and take the signed difference of the transverse equations. Why do these operations close on two real numbers? In the [disk proof](../science/parity.md#an-invariant-disk), locate the separate equality conditions that choose the two angles. A trace-distance bound for arbitrary measurements would not tell us how to choose them.
