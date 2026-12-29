@@ -10,6 +10,10 @@ For qubits with spectrum $`(3/4,1/4)`$, suppose each gap independently replaces 
 
 The [noisy stream](science/noisy-stream.md) amplifies a small rotation and damps the memory once at the end. At $`\lambda=N^{-3/2}`$ it reaches coefficient one. [Quantum Weak-Swap Purification](https://github.com/GoGoKo699/Quantum-Weak-Swap-Purification) explains why its one-qubit restart filter instead faces an error floor of order $`N^{-3/4}`$ under the same gap noise. The [threshold proof](science/noisy-memory.md) covers arbitrary adaptive receivers. The [calibration bound](science/calibration.md) explains why access to a noise scale matters.
 
+## Can the same qubit detect a tilt?
+
+[Quantum Mpemba Readout](https://github.com/GoGoKo699/Quantum-Mpemba-Readout) asks when a coherent tilt becomes harder to distinguish from equilibrium than a population error. For this binary decision, rotate both the odd and even parity pairs of the memory and each arriving qubit. Discard the arrival and measure the memory once at the end. The [exact bias](science/parity.md) explains why one noiseless qubit can reveal the reversal even when every interaction is weak. The hypotheses are known here. Purification has to learn an unknown direction and return a state.
+
 ## A three-level example
 
 Take populations 0.6, 0.3 and 0.1. Imagine processing all but the last specimen together, then having to pass a memory and a classical message to a decoder holding that final specimen. The table gives the exact limiting value of the number of copies times the infidelity.
@@ -61,6 +65,7 @@ python3 verification/check_projection.py
 python3 verification/check_directions.py
 python3 verification/check_noisy_stream.py
 python3 verification/check_gap_bound.py
+python3 verification/check_parity.py
 ```
 
 The [verification guide](verification/README.md) separates an exact enumeration of qubit measurement outcomes from conditional simulations and algebra checks. In the noiseless 81-copy example with spectrum (0.8, 0.2), the mean infidelity after the pilot is 0.1248. Correcting that state with the remaining copies brings it to 0.0209.

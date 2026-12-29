@@ -16,6 +16,10 @@ The stream and the converse prove the minimum dimension. The converse and the jo
 
 For one qubit with populations 3/4 and 1/4, start with the [replacement threshold](noisy-memory.md). It bounds both orders of a derivative across every gap. The [construction](noisy-stream.md) amplifies the learned correction and attenuates it at release. The [calibration proof](calibration.md) uses a two-column commutator estimate to show why a single untuned controller cannot cover every vanishing total exposure.
 
+## What changes for a binary decision?
+
+The [two parity rotations](parity.md) use the same memory and specimen access as the qubit stream. A known pair replaces the unknown axis. A final bit replaces the output state. The exact recursion shows how to accumulate the signal while retaining enough polarization to accept the next specimen.
+
 ## What remains different in a stream
 
 A receiver with all prefix copies can couple a common pointer to their joint fluctuations and still load a coherent output. Implementing the same operation online would require carrying the pointer or a substitute across the intervening cuts. The one-cut theorem gives no such permission to a stream. Whether an alternative streaming procedure recovers that price below the threshold is a separate question.

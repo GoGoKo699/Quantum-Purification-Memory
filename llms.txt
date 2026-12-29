@@ -13,6 +13,7 @@
 - [Joint encoder](science/hybrid.md) attains the one-cut bound by using access to all prefix copies together.
 - [Storage threshold](science/noisy-memory.md) prices independent hidden replacement between qubit arrivals for a fixed spectrum of (3/4, 1/4). A cubic inequality bounds the information surviving each gap.
 - [Damped correction](science/noisy-stream.md) gives the tuned protocol and a worst-axis expansion. [Calibration](science/calibration.md) distinguishes a known upper envelope from uniform performance without a rate.
+- [Binary readout](science/parity.md) extends the exchange to both parity planes. Its exact optimum assumes a specified seed, predetermined rotations and an X test. The uniformly weak variant attains the same limiting bias on the two known tilt hypotheses.
 - [Attribution](references/RELATED_WORK.md) distinguishes the known endpoints and this memory constraint. [Bibliography](references/references.bib)
 
 ## Study and reproduction
